@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo TI — demonstração fictícia</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{max-width:960px;margin:32px auto;padding:0 18px;line-height:1.5}
+h1{margin:0} small{opacity:.8} .panel{border:1px solid #8887;border-radius:12px;padding:18px;margin:18px 0}
+.stats{display:flex;gap:20px;flex-wrap:wrap}.stats div{flex:1;min-width:100px}.stats strong{display:block;font-size:1.6rem}
+input,select,button{font:inherit;padding:8px;border:1px solid #888;border-radius:6px;max-width:100%}
+button{cursor:pointer}label{display:block;margin:10px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #8885} .scroll{overflow:auto}
+</style>
+<h1>Nexo TI</h1>
+<small>DEMONSTRAÇÃO DE PORTFÓLIO · DADOS INTEIRAMENTE FICTÍCIOS</small>
+<p>Inventário, movimentações e relatórios. Sem conexão com sistemas externos. Recarregar a página restaura os dados.</p>
+<section class="panel stats" aria-label="Indicadores"><div>Total<strong id="total"></strong></div><div>Disponíveis<strong id="available"></strong></div><div>Em uso<strong id="used"></strong></div></section>
+<section class="panel">
+<h2>Inventário</h2>
+<label>Filtrar por status <select id="filter"><option value="">Todos</option><option value="Disponível">Disponível</option><option value="Em uso">Em uso</option></select></label>
+<button id="export">Exportar CSV</button>
+<div class="scroll"><table><thead><tr><th>Ativo</th><th>Categoria</th><th>Status</th><th>Responsável</th></tr></thead><tbody id="inventory"></tbody></table></div>
+</section>
+<section class="panel"><h2>Registrar movimentação</h2><form id="movement">
+<label>Ativo <select id="asset"></select></label>
+<label>Operação <select id="operation"><option>Entrega</option><option>Devolução</option></select></label>
+<label>Responsável fictício <select id="person"><option>Colaborador A</option><option>Colaborador B</option><option>Colaborador C</option></select></label>
+<button type="submit">Registrar</button>
+<p id="feedback" role="status"></p></form></section>
+<section class="panel"><h2>Histórico</h2><div class="scroll"><table><thead><tr><th>Horário</th><th>Ativo</th><th>Operação</th><th>Responsável</th></tr></thead><tbody id="history"></tbody></table></div><p id="empty">Nenhuma movimentação registrada nesta sessão.</p></section>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const assets=[
+{id:"DEMO-001",category:"Notebook",status:"Disponível",person:""},
+{id:"DEMO-002",category:"Monitor",status:"Em uso",person:"Colaborador A"},
+{id:"DEMO-003",category:"Mouse",status:"Disponível",person:""},
+{id:"DEMO-004",category:"Teclado",status:"Em uso",person:"Colaborador B"}
+];
+const history=[];
+function row(parent,values){const tr=document.createElement("tr");for(const value of values){const td=document.createElement("td");td.textContent=value;tr.append(td)}parent.append(tr)}
+function visible(){return assets.filter(a=>!$("filter").value||a.status===$("filter").value)}
+function render(){
+$("total").textContent=assets.length;$("available").textContent=assets.filter(a=>a.status==="Disponível").length;$("used").textContent=assets.filter(a=>a.status==="Em uso").length;
+$("inventory").replaceChildren();for(const a of visible())row($("inventory"),[a.id,a.category,a.status,a.person||"—"]);
+$("history").replaceChildren();for(const h of [...history].reverse())row($("history"),[h.time,h.id,h.operation,h.person]);
+$("empty").hidden=history.length>0;
+}
+for(const a of assets){const option=document.createElement("option");option.value=a.id;option.textContent=a.id+" — "+a.category;$("asset").append(option)}
+$("filter").addEventListener("change",render);
+function syncPerson(){$("person").disabled=$("operation").value==="Devolução"}
+$("operation").addEventListener("change",syncPerson);syncPerson();
+$("movement").addEventListener("submit",event=>{
+event.preventDefault();const a=assets.find(x=>x.id===$("asset").value);const op=$("operation").value;if(!a)return;
+if(op==="Entrega"&&a.status!=="Disponível"||op==="Devolução"&&a.status!=="Em uso"){$("feedback").textContent="Operação incompatível com o status atual.";return}
+const person=op==="Entrega"?$("person").value:a.person;
+a.status=op==="Entrega"?"Em uso":"Disponível";a.person=op==="Entrega"?person:"";
+history.push({time:new Date().toLocaleTimeString("pt-BR"),id:a.id,operation:op,person});$("feedback").textContent="Movimentação registrada nesta demonstração.";render();
+});
+$("export").addEventListener("click",()=>{
+const csv=[["Ativo","Categoria","Status","Responsável"],...visible().map(a=>[a.id,a.category,a.status,a.person])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(";")).join("\r\n");
+const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="inventario-ficticio.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});render();
+</script>
+</html>
