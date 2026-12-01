@@ -6,8 +6,6 @@ Sistema web para controlar equipamentos de informática e acompanhar seu ciclo d
 
 [Explorar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
 
-> Código-fonte privado. Demonstração independente com dados fictícios.
-
 ## Problema e solução
 
 A gestão de ativos exige saber quais equipamentos estão disponíveis, onde estão e quem é responsável por eles. O Nexo TI centraliza essas informações e registra as movimentações em um histórico consultável.
@@ -68,7 +66,7 @@ A documentação de desenvolvimento registra testes automatizados, builds e veri
 4. Consulte o histórico, filtre o inventário e exporte o CSV.
 5. Registre a devolução do mesmo equipamento.
 
-A demonstração roda localmente no navegador, sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
+A demonstração roda localmente no navegador, com dados fictícios e sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
 
 ## Próximos passos
 
