@@ -1,18 +1,40 @@
-<h1>Bruno Martinelli</h1>
+# Bruno Martinelli
 
-<p><code>@Iruipx</code> · <strong>Suporte técnico</strong></p>
+`@Iruipx` · **Suporte técnico de TI / Backend / Cibersegurança**
 
-Estudo **cibersegurança** e **desenvolvimento backend** para entender como sistemas e redes funcionam, por que falham e como protegê-los.
+Atuo com suporte técnico corporativo, diagnóstico de falhas e gestão de ativos de informática. Estudo desenvolvimento backend e segurança da informação, aplicando o que aprendo em projetos próprios e soluções para necessidades reais.
 
-<p align="center">
-  <a href="https://youngjump.jp/tokyoghoul/kanekisousaku/chara15.html"><img src="https://youngjump.jp/tokyoghoul/kanekisousaku/img/og/og_15.png" width="160" height="160" alt="Ken Kaneki de cabelo branco, sorrindo de olhos fechados, em arte de Sui Ishida." /></a><br />
-  <sub><a href="https://youngjump.jp/tokyoghoul/kanekisousaku/chara15.html">東京喰種:re · Campanha do vol. 15</a> · © Sui Ishida / Shueisha</sub>
-</p>
+## Projetos
 
-## O que estou estudando
+### Nexo TI
 
-- **Cibersegurança** — fundamentos de redes e segurança da informação.
-- **Backend** — JavaScript, TypeScript e Node.js, com foco no lado do servidor.
+Sistema web de gestão de ativos de informática, desenvolvido para centralizar inventário, localização de equipamentos, responsáveis e movimentações.
+
+- Controle de estoque, entregas, devoluções e trocas.
+- Histórico de movimentações, indicadores e relatórios CSV.
+- Definição de fluxos, acompanhamento da implementação, testes e manutenção.
+
+**Stack do projeto original:** JavaScript, React, Next.js, Node.js, Supabase.
+
+[Estudo de caso e etapas do desenvolvimento](projects/nexo-ti/README.md) · [Demonstração independente com dados fictícios](projects/nexo-ti/demo.html)
+
+### KAKUGAN / BGB Studio
+
+Mesa virtual colaborativa para dois sistemas de RPG, com campanhas, fichas digitais, chat, ferramentas de narração e rolagens em 3D.
+
+- Autenticação Google, permissões de jogadores e narradores e persistência de dados.
+- Ferramentas de investigação e interface responsiva.
+- Idealização, definição de requisitos, revisão de funcionalidades e homologação.
+
+**Stack:** JavaScript, HTML, CSS, Cloudflare Workers, D1, Google OAuth, Three.js, cannon-es.
+
+[Estudo de caso e etapas do desenvolvimento](projects/kakugan/README.md)
+
+## Conhecimentos e estudos
+
+- **Suporte técnico:** diagnóstico de hardware e software, manutenção, inventário e atendimento interno.
+- **Backend:** JavaScript, TypeScript, Node.js, fundamentos de APIs REST e SQL.
+- **Segurança:** fundamentos de redes, Linux, autenticação e segurança da informação.
 
 <p>
   <img src="assets/icons/javascript.svg" alt="JavaScript" width="26" height="26" />
@@ -22,11 +44,15 @@ Estudo **cibersegurança** e **desenvolvimento backend** para entender como sist
   <img src="assets/icons/nodedotjs.svg" alt="Node.js" width="26" height="26" />
 </p>
 
-## Repositórios
+## Atualmente
 
-- [Senkyn](https://github.com/Iruipx/Senkyn) — repositório em preparação, com a apresentação inicial publicada.
-- [Ver todos os repositórios públicos](https://github.com/Iruipx?tab=repositories)
+Aprofundando programação, redes e segurança web, evoluindo os projetos e buscando maior autonomia no desenvolvimento. Utilizo IA como ferramenta de apoio, com foco em compreender, validar e manter as soluções.
+
+Os códigos originais dos projetos apresentados são privados. A documentação pública e a demonstração do Nexo TI não incluem dados corporativos ou credenciais.
 
 ---
 
-<sub><a href="https://x.com/tite_official/status/1415508921125539843">BLEACH</a> · <a href="assets/CREDITS.md">Fontes e créditos</a></sub>
+<p align="center">
+  <a href="https://youngjump.jp/tokyoghoul/kanekisousaku/chara15.html"><img src="https://youngjump.jp/tokyoghoul/kanekisousaku/img/og/og_15.png" width="120" height="120" alt="Ken Kaneki, arte de Sui Ishida." /></a><br />
+  <sub><a href="https://youngjump.jp/tokyoghoul/kanekisousaku/chara15.html">東京喰種:re</a> · © Sui Ishida / Shueisha · <a href="assets/CREDITS.md">Fontes e créditos</a></sub>
+</p>
