@@ -4,7 +4,7 @@
 
 Sistema web para controlar equipamentos de informática e acompanhar seu ciclo de movimentação, do estoque à entrega e devolução.
 
-[Explorar a demonstração online](https://nexo-ti-demo.irui-vtt.workers.dev/) · [Voltar ao perfil](../../README.md)
+[Explorar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
 
 ## Problema e solução
 
@@ -60,12 +60,11 @@ A documentação de desenvolvimento registra testes automatizados, builds e veri
 
 ## Executar a demonstração
 
-1. Abra a [demonstração online](https://nexo-ti-demo.irui-vtt.workers.dev/).
-2. Selecione um equipamento disponível e registre uma entrega.
-3. Consulte o histórico, filtre o inventário e exporte o CSV.
-4. Registre a devolução do mesmo equipamento.
-
-Também é possível baixar [demo.html](demo.html) e executá-lo localmente.
+1. Abra [demo.html](demo.html) no GitHub e baixe o arquivo.
+2. Abra-o em um navegador.
+3. Selecione um equipamento disponível e registre uma entrega.
+4. Consulte o histórico, filtre o inventário e exporte o CSV.
+5. Registre a devolução do mesmo equipamento.
 
 A demonstração roda localmente no navegador, com dados fictícios e sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
 
