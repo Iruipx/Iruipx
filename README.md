@@ -11,10 +11,8 @@ Atuo com suporte técnico corporativo, manutenção e gestão de ativos de infor
 | [Nexo TI](projects/nexo-ti/README.md) | Sistema corporativo de inventário, movimentações e relatórios de ativos de TI. | JavaScript, React, Next.js, Supabase |
 | [KAKUGAN / BGB Studio](projects/kakugan/README.md) | Mesa virtual colaborativa com campanhas, fichas, chat, permissões e dados 3D. | JavaScript, Workers, D1, Three.js |
 
-- **Nexo TI:** [arquitetura e desenvolvimento](projects/nexo-ti/README.md) · [demo local com dados fictícios](projects/nexo-ti/demo.html)
+- **Nexo TI:** [arquitetura e desenvolvimento](projects/nexo-ti/README.md) · [demonstração local](projects/nexo-ti/demo.html)
 - **KAKUGAN:** [arquitetura, decisões técnicas e validação](projects/kakugan/README.md)
-
-Os códigos originais são privados. Os estudos de caso descrevem a solução e minha participação sem divulgar informações internas.
 
 ## Experiência e estudos
 
