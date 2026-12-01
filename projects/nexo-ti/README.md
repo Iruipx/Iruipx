@@ -6,7 +6,7 @@ Sistema web para controlar equipamentos de informática e acompanhar seu ciclo d
 
 [Explorar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
 
-> O sistema original é privado. A versão demonstrativa foi escrita separadamente, com dados fictícios, sem conexão com a empresa.
+> Código-fonte privado. Demonstração independente com dados fictícios.
 
 ## Problema e solução
 
@@ -21,7 +21,7 @@ A gestão de ativos exige saber quais equipamentos estão disponíveis, onde est
 
 ## Arquitetura
 
-Diagrama conceitual do sistema original, sem detalhes internos de infraestrutura:
+Diagrama conceitual da arquitetura:
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
     S --> F
 ```
 
-**Stack original:** JavaScript, React, Next.js, Node.js, Supabase.
+**Stack:** JavaScript, React, Next.js, Node.js, Supabase.
 
 ## Decisões técnicas
 
@@ -58,9 +58,7 @@ Minha participação inclui idealização, requisitos, acompanhamento da impleme
 
 ## Validação e segurança
 
-A documentação privada registra testes automatizados, verificações de interface e builds, com validações em navegador desktop e viewport móvel. Os ensaios de interface utilizaram dados simulados. O projeto original utiliza autorização no servidor e controle de acesso aos dados.
-
-A apresentação pública não inclui código corporativo, inventário real, credenciais, configuração de produção, backups ou endpoints privados. Os testes do sistema original não devem ser interpretados como testes da demonstração.
+A documentação de desenvolvimento registra testes automatizados, builds e verificações de interface em desktop e viewport móvel. A aplicação utiliza autorização no servidor, controle de acesso aos dados e validação das movimentações.
 
 ## Executar a demonstração
 
@@ -70,12 +68,12 @@ A apresentação pública não inclui código corporativo, inventário real, cre
 4. Consulte o histórico, filtre o inventário e exporte o CSV.
 5. Registre a devolução do mesmo equipamento.
 
-A demonstração roda somente no navegador, sem dependências, login, backend ou banco de dados. Os registros ficam em memória e reiniciam ao recarregar. O escopo é reduzido: não reproduz todas as funções nem a segurança do produto original.
+A demonstração roda localmente no navegador, sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
 
-## Próximos passos propostos
+## Próximos passos
 
 - [ ] Adicionar testes automatizados à demonstração pública.
 - [ ] Documentar as regras de movimentação com exemplos sintéticos.
-- [ ] Publicar uma versão navegável da demonstração, sem vínculo com a infraestrutura corporativa.
+- [ ] Hospedar a demonstração para acesso direto pelo navegador.
 
 [Voltar ao perfil](../../README.md)
