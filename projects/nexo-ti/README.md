@@ -68,10 +68,5 @@ A documentação de desenvolvimento registra testes automatizados, builds e veri
 
 A demonstração roda localmente no navegador, com dados fictícios e sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
 
-## Próximos passos
-
-- [ ] Adicionar testes automatizados à demonstração pública.
-- [ ] Documentar as regras de movimentação com exemplos sintéticos.
-- [ ] Hospedar a demonstração para acesso direto pelo navegador.
 
 [Voltar ao perfil](../../README.md)
