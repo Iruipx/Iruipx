@@ -1,34 +1,73 @@
 # KAKUGAN / BGB Studio
 
-Mesa virtual colaborativa para RPG de mesa. A plataforma reúne dois sistemas, KAKUGAN e KIBoA, com fichas e regras próprias em um ambiente compartilhado.
+**Virtual Tabletop (VTT) · Projeto pessoal**
 
-**Estado:** em evolução. O código-fonte original permanece privado.
+Plataforma web colaborativa para KAKUGAN e KIBoA, dois sistemas de RPG de mesa com regras e fichas próprias. Reúne jogadores e narradores na mesma sessão.
 
-## O que faz
+[Clique para voltar ao perfil](../../README.md)
 
-- Criação e gerenciamento de campanhas, convites e fichas digitais.
-- Chat integrado à mesa e rolagens de dados convencionais ou em 3D.
-- Permissões distintas para jogadores e narradores.
-- Ferramentas de investigação de documentos: lupa, iluminação, comparação, anotações e revelação seletiva.
-- Interface adaptada a desktop e celular.
+## Problema e solução
 
-## Como desenvolvi o projeto
+Uma sessão de RPG pode depender de várias ferramentas para fichas, comunicação, rolagens e materiais narrativos. A proposta do BGB Studio é integrar esses recursos em uma única experiência, tanto no desktop quanto no celular.
 
-1. Idealizei uma mesa integrada para evitar a troca constante entre fichas, chat e ferramentas externas.
-2. Defini requisitos de campanhas, fichas, convites e permissões de cada perfil.
-3. Estruturei a experiência visual dos dois sistemas e acompanhei a implementação da autenticação e persistência.
-4. Planejei a integração das rolagens 3D e das ferramentas de narração com a sessão colaborativa.
-5. Conduzi revisões de interface, testes de sincronização, reconexão e controle de acesso.
-6. Atualmente, direciono a evolução para segurança, estabilidade e qualidade da experiência.
+| Jogadores | Narradores |
+| --- | --- |
+| Criar e importar fichas | Gerenciar campanhas, membros e convites |
+| Conversar na mesa integrada | Solicitar testes e executar rolagens reservadas |
+| Rolar dados convencionais ou 3D | Compartilhar materiais seletivamente |
+| Investigar documentos e fazer anotações | Controlar a revelação de informações |
 
-**Minha participação:** idealização, requisitos, direção do desenvolvimento, revisão e homologação, com apoio de ferramentas de IA. Estudo os fundamentos de backend e segurança para ampliar minha autonomia técnica.
+## Arquitetura
 
-## Stack
+```mermaid
+flowchart LR
+    P[Jogador] --> F[Interface web]
+    M[Narrador] --> F
+    F --> A[Backend serverless]
+    A --> D[(D1 / SQLite)]
+    A --> O[Autenticação e autorização]
+    A --> R[Resultado da rolagem]
+    R --> F
+    F --> T[Renderização 3D]
+```
 
-HTML · CSS · JavaScript · Cloudflare Workers · D1 · Google OAuth · Three.js · cannon-es
+| Camada | Tecnologia |
+| --- | --- |
+| Frontend | HTML, CSS e JavaScript |
+| Backend | Cloudflare Workers |
+| Persistência | D1 / SQLite |
+| Autenticação | Google OAuth e sessão assinada |
+| Visualização e física 3D | Three.js e cannon-es |
 
-## O que aprendi
+## Decisões técnicas
 
-O projeto me colocou em contato com autenticação, autorização, persistência de dados, arquitetura serverless, testes de aplicações e interfaces responsivas.
+- **Autorização no servidor:** as operações de campanha verificam o papel e o acesso do usuário, em vez de depender apenas da interface.
+- **Resultado de dados centralizado:** o servidor determina faces e total; a animação representa esse resultado, mantendo a coerência com o replay.
+- **Mesa compartilhada:** fichas, chat e ferramentas narrativas coexistem na mesma interface.
+- **Separação por sistema:** KAKUGAN e KIBoA preservam suas regras e identidades visuais.
+
+## Desenvolvimento
+
+| Etapa | Entrega |
+| --- | --- |
+| 01 — Requisitos | Definição das fichas, campanhas e papéis |
+| 02 — Infraestrutura | Persistência, autenticação e acesso às campanhas |
+| 03 — Mesa colaborativa | Integração de fichas, chat e sincronização |
+| 04 — Interação | Dados 3D e ferramentas de investigação de documentos |
+| 05 — Homologação | Revisões de interface, reconexão, permissões e responsividade |
+
+Minha participação inclui idealização, requisitos, direção do desenvolvimento, revisão e homologação, com apoio de ferramentas de IA. Aprofundo os fundamentos de backend e segurança durante a evolução do projeto.
+
+## Qualidade e segurança
+
+A documentação da versão candidata RC1 registra **99 testes automatizados**, **8 verificações preventivas** e build aprovado. Ensaios anteriores simularam um narrador e três jogadores por sistema, incluindo sincronização, reconexão, rolagens 3D e revogação de acesso.
+
+Esses números correspondem à versão documentada, não a uma nova execução nem a uma certificação de segurança. A validação com participantes em Android físico permanece pendente. O código-fonte original é privado, por isso a suíte não é executável neste repositório público.
+
+## Próximos passos
+
+- [ ] Completar a validação com participantes em Android físico.
+- [ ] Aprofundar a revisão de segurança de aplicações e permissões.
+- [ ] Preparar uma demonstração pública isolada com conteúdo fictício.
 
 [Voltar ao perfil](../../README.md)
