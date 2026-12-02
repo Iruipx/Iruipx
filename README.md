@@ -16,11 +16,11 @@ Desenvolvimento e projetos: JavaScript, TypeScript, Node.js, React, Next.js, API
 Em estudo: Python, Linux, redes e segurança da informação.
 
 <p>
-  <img src="assets/icons/javascript.svg" alt="JavaScript" title="JavaScript" width="26" height="26" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="26" height="26" />
   &nbsp;
-  <img src="assets/icons/typescript.svg" alt="TypeScript" title="TypeScript" width="26" height="26" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="26" height="26" />
   &nbsp;
-  <img src="assets/icons/nodedotjs.svg" alt="Node.js" title="Node.js" width="26" height="26" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" width="26" height="26" />
   &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" title="Python" width="26" height="26" />
   &nbsp;
