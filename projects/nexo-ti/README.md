@@ -1,14 +1,14 @@
 # Nexo TI
 
-**IT Asset Management (ITAM) · Projeto corporativo**
+**IT Asset Management (ITAM) · Inventário e rastreabilidade**
 
-Sistema web para controlar equipamentos de informática e acompanhar seu ciclo de movimentação, do estoque à entrega e devolução.
+Sistema web para organizar equipamentos de informática, acompanhar entregas, devoluções e trocas e consultar o histórico de movimentações.
 
-[Explorar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
+[Experimentar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
 
 ## Problema e solução
 
-A gestão de ativos exige saber quais equipamentos estão disponíveis, onde estão e quem é responsável por eles. O Nexo TI centraliza essas informações e registra as movimentações em um histórico consultável.
+A gestão de ativos exige saber quais equipamentos estão disponíveis, onde estão e quem é responsável por eles. O projeto centraliza essas informações e torna as movimentações rastreáveis.
 
 | Módulo | Funcionalidade |
 | --- | --- |
@@ -17,56 +17,51 @@ A gestão de ativos exige saber quais equipamentos estão disponíveis, onde est
 | Dashboard | Indicadores de disponibilidade e uso |
 | Relatórios | Consulta por filtros e exportação CSV |
 
-## Arquitetura
+## Arquitetura e versões
 
-Diagrama conceitual da arquitetura:
+A edição de portfólio documentada no repositório de desenvolvimento utiliza Next.js, React, JavaScript, CSS e Web Storage, com dados sintéticos e persistência local. A demonstração HTML disponibilizada nesta página é independente, ainda mais simples: roda no navegador e utiliza registros em memória.
 
 ```mermaid
 flowchart LR
-    U[Usuário] --> F[Interface web]
-    F --> S[Operações no servidor]
-    S --> D[(Persistência de dados)]
-    D --> S
-    S --> F
+    U[Usuário] --> F[Interface React / Next.js]
+    F --> R[Regras de domínio]
+    R --> P[Adaptador de persistência]
+    P --> L[(LocalStorage)]
 ```
 
-**Stack:** JavaScript, React, Next.js, Node.js, Supabase.
+A experiência de desenvolvimento também envolve persistência em Supabase e operações no servidor. Esses componentes não estão presentes na demonstração HTML pública; o código e os dados corporativos não são publicados aqui.
 
 ## Decisões técnicas
 
 | Decisão | Finalidade |
 | --- | --- |
-| Validar movimentações no servidor | Preservar a consistência dos registros e evitar entregas duplicadas |
-| Registrar histórico | Permitir rastreabilidade das operações |
-| Paginar listas | Reduzir o número de elementos renderizados sem limitar a busca |
-| Reutilizar cálculos de indicadores | Evitar processamento repetido de dados |
-| Exportar CSV | Permitir análise dos dados fora da aplicação |
+| Separar domínio e interface | Facilitar manutenção e testes das regras |
+| Validar disponibilidade e movimentações | Evitar operações inconsistentes |
+| Registrar histórico | Rastrear mudanças de estado |
+| Paginar listas e reutilizar cálculos | Reduzir processamento e renderização repetidos |
+| Exportar CSV | Permitir análise dos registros fora da aplicação |
 
 ## Desenvolvimento
 
-| Etapa | Entrega |
-| --- | --- |
-| 01 — Requisitos | Levantamento do problema e definição do fluxo de ativos |
-| 02 — Implementação | Inventário, interface, movimentações e persistência |
-| 03 — Relatórios | Indicadores, histórico, filtros e exportação |
-| 04 — Qualidade | Revisões de interface, testes funcionais e otimizações |
-| 05 — Manutenção | Correções e evolução incremental das funcionalidades |
+1. Levantamento de requisitos e definição do fluxo de ativos.
+2. Implementação de cadastro, movimentações e persistência.
+3. Criação de indicadores, histórico, filtros e relatórios.
+4. Revisão de interface, testes funcionais e otimizações.
+5. Preparação de demonstrações independentes com dados fictícios.
 
 Minha participação inclui idealização, requisitos, acompanhamento da implementação, testes e manutenção. Utilizo IA como apoio ao desenvolvimento e estudo os fundamentos para ampliar minha autonomia.
 
-## Validação e segurança
+## Validação e limites
 
-A documentação de desenvolvimento registra testes automatizados, builds e verificações de interface em desktop e viewport móvel. A aplicação utiliza autorização no servidor, controle de acesso aos dados e validação das movimentações.
+A documentação de desenvolvimento registra testes de domínio, relatórios e armazenamento local. A suíte da edição completa não é executável nesta página pública. A demonstração não possui login, integração com banco externo ou controle de acesso multiusuário, e não serve como prova de segurança da versão corporativa.
 
 ## Executar a demonstração
 
-1. Abra [demo.html](demo.html) no GitHub e baixe o arquivo.
-2. Abra-o em um navegador.
-3. Selecione um equipamento disponível e registre uma entrega.
-4. Consulte o histórico, filtre o inventário e exporte o CSV.
-5. Registre a devolução do mesmo equipamento.
+1. Baixe [demo.html](demo.html) pelo GitHub e abra em um navegador.
+2. Selecione um equipamento disponível e registre uma entrega.
+3. Consulte o histórico, filtre o inventário e exporte o CSV.
+4. Registre a devolução do equipamento.
 
-A demonstração roda localmente no navegador, com dados fictícios e sem instalação ou configuração. Os registros ficam em memória e reiniciam ao recarregar.
-
+Os registros de exemplo são fictícios e reiniciam ao recarregar a demonstração.
 
 [Voltar ao perfil](../../README.md)
