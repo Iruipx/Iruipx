@@ -40,4 +40,6 @@ Os traçados dos ícones são preservados. Uma placa grafite atrás de cada um m
 
 ### Ícones complementares
 
-Python, Linux, Git, React, Next.js, SQLite, Supabase e Cloudflare: [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0), servidos pelo CDN jsDelivr. Consulte a [licença do catálogo](https://github.com/devicons/devicon/blob/v2.16.0/LICENSE) e as condições das respectivas marcas. Os ícones identificam ferramentas utilizadas ou em estudo, sem indicar certificação ou endosso.
+JavaScript, TypeScript, Node.js, Python, Linux, Git, React, Next.js, SQLite, Supabase e Cloudflare: [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0), servidos pelo CDN jsDelivr. Consulte a [licença do catálogo](https://github.com/devicons/devicon/blob/v2.16.0/LICENSE) e as condições das respectivas marcas. Os ícones identificam ferramentas utilizadas ou em estudo, sem indicar certificação ou endosso.
+
+Os três ícones locais originais foram preservados como arquivos históricos; o README agora utiliza as variantes coloridas do Devicon também para JavaScript, TypeScript e Node.js.
