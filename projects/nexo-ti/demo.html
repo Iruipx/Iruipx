@@ -4,30 +4,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexo TI — demonstração fictícia</title>
 <style>
-:root{color-scheme:light dark;font-family:system-ui,sans-serif}
-body{max-width:960px;margin:32px auto;padding:0 18px;line-height:1.5}
-h1{margin:0} small{opacity:.8} .panel{border:1px solid #8887;border-radius:12px;padding:18px;margin:18px 0}
-.stats{display:flex;gap:20px;flex-wrap:wrap}.stats div{flex:1;min-width:100px}.stats strong{display:block;font-size:1.6rem}
-input,select,button{font:inherit;padding:8px;border:1px solid #888;border-radius:6px;max-width:100%}
-button{cursor:pointer}label{display:block;margin:10px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #8885} .scroll{overflow:auto}
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#17243a;background:#f3f6fb}
+*{box-sizing:border-box} body{max-width:1050px;margin:0 auto;padding:32px 18px 48px;line-height:1.5}
+.hero{background:#12283f;color:#fff;border-radius:18px;padding:26px 30px}.hero p{margin-bottom:0;max-width:56ch;color:#dce8f5}h1{margin:4px 0 0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12} h2{font-size:1.15rem;margin:0 0 12px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#bce9e6;font-weight:700} .guide{margin:16px 0 0;color:#384e65}
+.panel{border:1px solid #d5e0eb;background:#fff;border-radius:13px;padding:16px;margin:13px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stats div{margin:0}.stats strong{display:block;font-size:1.65rem}
+input,select,button{font:inherit;padding:9px 11px;max-width:100%;border:1px solid #6b829d;border-radius:7px;background:#fff;color:#17243a}
+button{cursor:pointer;background:#17645e;border-color:#17645e;color:#fff;font-weight:650}.secondary{background:#fff;color:#174b53}
+:focus-visible{outline:3px solid #2775ae;outline-offset:3px} label{display:block;margin:8px 0} label select{display:block;margin-top:4px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #dee7f0}th{color:#3a536c;font-size:.9rem}.scroll{overflow:auto}
+.toolbar,.action{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar label,.action label{margin:0}.feedback{min-height:1.5em;margin-bottom:0}#movement select:disabled{opacity:.55}
+@media(max-width:540px){body{padding-top:16px}.hero{padding:20px}.panel{padding:13px}.stats{gap:6px}.stats div{padding:8px;font-size:.85rem}.stats strong{font-size:1.3rem}.action label,.action select{width:100%}}
 </style>
-<h1>Nexo TI</h1>
-<small>DEMONSTRAÇÃO DE PORTFÓLIO · DADOS INTEIRAMENTE FICTÍCIOS</small>
-<p>Inventário, movimentações e relatórios. Sem conexão com sistemas externos. Recarregar a página restaura os dados.</p>
-<section class="panel stats" aria-label="Indicadores"><div>Total<strong id="total"></strong></div><div>Disponíveis<strong id="available"></strong></div><div>Em uso<strong id="used"></strong></div></section>
+<header class="hero"><div class="eyebrow">Portfólio · Gestão de ativos de TI</div><h1>Nexo TI</h1><p>Veja o que está disponível, registre uma entrega ou devolução e confira o histórico. Esta demo usa dados fictícios e não se conecta a sistemas externos.</p></header>
+<p class="guide"><strong>Teste rápido:</strong> entregue o notebook DEMO-001 ao Colaborador A. Depois devolva o mesmo ativo e acompanhe o estoque e o histórico.</p>
+<section class="stats" aria-label="Indicadores"><div class="panel">Total<strong id="total"></strong></div><div class="panel">Disponíveis<strong id="available"></strong></div><div class="panel">Em uso<strong id="used"></strong></div></section>
 <section class="panel">
 <h2>Inventário</h2>
-<label>Filtrar por status <select id="filter"><option value="">Todos</option><option value="Disponível">Disponível</option><option value="Em uso">Em uso</option></select></label>
-<button id="export">Exportar CSV</button>
+<div class="toolbar"><label>Filtrar por status <select id="filter"><option value="">Todos</option><option value="Disponível">Disponível</option><option value="Em uso">Em uso</option></select></label>
+<button class="secondary" id="export" type="button">Exportar CSV</button></div>
 <div class="scroll"><table><thead><tr><th>Ativo</th><th>Categoria</th><th>Status</th><th>Responsável</th></tr></thead><tbody id="inventory"></tbody></table></div>
 </section>
-<section class="panel"><h2>Registrar movimentação</h2><form id="movement">
+<section class="panel"><h2>Registrar movimentação</h2><form id="movement"><div class="action">
 <label>Ativo <select id="asset"></select></label>
 <label>Operação <select id="operation"><option>Entrega</option><option>Devolução</option></select></label>
 <label>Responsável fictício <select id="person"><option>Colaborador A</option><option>Colaborador B</option><option>Colaborador C</option></select></label>
-<button type="submit">Registrar</button>
-<p id="feedback" role="status"></p></form></section>
+<button type="submit">Registrar</button></div>
+<p class="feedback" id="feedback" role="status"></p></form></section>
 <section class="panel"><h2>Histórico</h2><div class="scroll"><table><thead><tr><th>Horário</th><th>Ativo</th><th>Operação</th><th>Responsável</th></tr></thead><tbody id="history"></tbody></table></div><p id="empty">Nenhuma movimentação registrada nesta sessão.</p></section>
+<p><small>Os registros reiniciam ao recarregar a página.</small></p>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);

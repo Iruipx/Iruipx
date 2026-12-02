@@ -6,7 +6,7 @@ Atuo com suporte técnico corporativo e desenvolvimento backend de sistemas inte
 
 ## Projetos
 
-- **[Nexo TI](projects/nexo-ti/README.md)** — Gestão de ativos de informática, com inventário, movimentações, histórico e relatórios. [Demonstração](projects/nexo-ti/demo.html) · React, Next.js e JavaScript.
+- **[Nexo TI](projects/nexo-ti/README.md)** — Inventário de equipamentos, controle de entregas e devoluções, histórico e exportação CSV. [Abrir demo online](https://nexo-ti-demo.irui-vtt.workers.dev/) · Sem login.
 - **[BGB Studio](projects/kakugan/README.md)** — Plataforma colaborativa para RPG de mesa, com campanhas, autenticação, permissões e persistência de dados. [Aplicação](https://kakugan-vtt.irui-vtt.workers.dev/) · JavaScript, Cloudflare Workers e SQLite.
 
 ## Tecnologias e ferramentas

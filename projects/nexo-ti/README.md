@@ -1,67 +1,38 @@
 # Nexo TI
 
-**IT Asset Management (ITAM) · Inventário e rastreabilidade**
+**Gestão de ativos de TI · Inventário e rastreabilidade**
 
-Sistema web para organizar equipamentos de informática, acompanhar entregas, devoluções e trocas e consultar o histórico de movimentações.
+[Abrir demo online](https://nexo-ti-demo.irui-vtt.workers.dev/) · [Código da demo](demo.html) · [Voltar ao perfil](../../README.md)
 
-[Experimentar a demonstração local](demo.html) · [Voltar ao perfil](../../README.md)
+## Por que fiz
 
-## Problema e solução
+No suporte de TI, não basta saber quantos notebooks e periféricos existem. Também é preciso saber o que está disponível, com quem está cada ativo e o que aconteceu na última movimentação. O Nexo TI reúne essas informações em um só fluxo.
 
-A gestão de ativos exige saber quais equipamentos estão disponíveis, onde estão e quem é responsável por eles. O projeto centraliza essas informações e torna as movimentações rastreáveis.
+## Minha contribuição
 
-| Módulo | Funcionalidade |
+Atuo com suporte técnico e desenvolvimento backend de sistemas internos. No Nexo TI, minha participação inclui definir requisitos de inventário com base na rotina de suporte, trabalhar com regras de negócio e persistência, testar os fluxos de movimentação e manter o sistema.
+
+Um exemplo da lógica do projeto: a entrega só faz sentido se o ativo estiver disponível; a devolução só faz sentido se ele estiver em uso. O histórico registra a movimentação. A demo reproduz esse comportamento no navegador.
+
+## O que você pode testar
+
+| Ação | O que muda |
 | --- | --- |
-| Inventário | Cadastro, busca, filtros e identificação dos responsáveis |
-| Movimentações | Entrega, recolhimento e troca de equipamentos |
-| Dashboard | Indicadores de disponibilidade e uso |
-| Relatórios | Consulta por filtros e exportação CSV |
-
-## Arquitetura e versões
-
-A edição de portfólio documentada no repositório de desenvolvimento utiliza Next.js, React, JavaScript, CSS e Web Storage, com dados sintéticos e persistência local. A demonstração HTML disponibilizada nesta página é independente, ainda mais simples: roda no navegador e utiliza registros em memória.
+| Entregue o notebook `DEMO-001` | Ele sai do estoque disponível, recebe um responsável e entra no histórico. |
+| Tente entregar o mesmo ativo outra vez | A operação é recusada sem criar um registro extra. |
+| Devolva o notebook | Ele volta ao estoque, sem responsável ativo, e a devolução aparece no histórico. |
+| Filtre por status e exporte o CSV | O arquivo contém apenas os ativos do filtro atual. |
 
 ```mermaid
 flowchart LR
-    U[Usuário] --> F[Interface React / Next.js]
-    F --> R[Regras de domínio]
-    R --> P[Adaptador de persistência]
-    P --> L[(LocalStorage)]
+    A["Ativo disponível"] -->|Entrega| B["Ativo em uso"]
+    B -->|Devolução| A
+    A --> C["Histórico de movimentações"]
+    B --> C
 ```
 
-A experiência de desenvolvimento também envolve persistência em Supabase e operações no servidor. Esses componentes não estão presentes na demonstração HTML pública; o código e os dados corporativos não são publicados aqui.
+## Como foi construído
 
-## Decisões técnicas
+A versão de desenvolvimento usa React, Next.js e JavaScript. O trabalho também inclui operações no servidor e persistência em Supabase. A demonstração pública é uma versão independente em HTML, CSS e JavaScript, com dados fictícios, sem login ou banco. Recarregar a página restaura os registros iniciais.
 
-| Decisão | Finalidade |
-| --- | --- |
-| Separar domínio e interface | Facilitar manutenção e testes das regras |
-| Validar disponibilidade e movimentações | Evitar operações inconsistentes |
-| Registrar histórico | Rastrear mudanças de estado |
-| Paginar listas e reutilizar cálculos | Reduzir processamento e renderização repetidos |
-| Exportar CSV | Permitir análise dos registros fora da aplicação |
-
-## Desenvolvimento
-
-1. Levantamento de requisitos e definição do fluxo de ativos.
-2. Implementação de cadastro, movimentações e persistência.
-3. Criação de indicadores, histórico, filtros e relatórios.
-4. Revisão de interface, testes funcionais e otimizações.
-5. Preparação de demonstrações independentes com dados fictícios.
-
-Minha participação inclui idealização, requisitos, acompanhamento da implementação, testes e manutenção. Utilizo IA como apoio ao desenvolvimento e estudo os fundamentos para ampliar minha autonomia.
-
-## Validação e limites
-
-A documentação de desenvolvimento registra testes de domínio, relatórios e armazenamento local. A suíte da edição completa não é executável nesta página pública. A demonstração não possui login, integração com banco externo ou controle de acesso multiusuário, e não serve como prova de segurança da versão corporativa.
-
-## Executar a demonstração
-
-1. Baixe [demo.html](demo.html) pelo GitHub e abra em um navegador.
-2. Selecione um equipamento disponível e registre uma entrega.
-3. Consulte o histórico, filtre o inventário e exporte o CSV.
-4. Registre a devolução do equipamento.
-
-Os registros de exemplo são fictícios e reiniciam ao recarregar a demonstração.
-
-[Voltar ao perfil](../../README.md)
+[Abra a demo](https://nexo-ti-demo.irui-vtt.workers.dev/) ou baixe o [HTML](demo.html) para rodar localmente.
