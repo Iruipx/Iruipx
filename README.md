@@ -2,23 +2,26 @@
 
 **Suporte técnico de TI · Backend · Cibersegurança**
 
-Atuo com suporte técnico corporativo, manutenção e gestão de ativos de informática. Estudo desenvolvimento backend e segurança da informação e aplico esses conhecimentos em projetos profissionais e pessoais.
+Atuo com suporte técnico corporativo, diagnóstico de falhas, manutenção de equipamentos e gestão de ativos. Estudo desenvolvimento backend, redes e segurança da informação e aplico esses conhecimentos em projetos e laboratórios.
+
+**Disponível para oportunidades de entrada em TI** · Guarulhos, SP · Remoto ou presencial/híbrido com deslocamento viável.
 
 ## Projetos em destaque
 
-| Projeto | Descrição | Stack |
+| Projeto | O que demonstra | Evidência |
 | --- | --- | --- |
-| [Nexo TI](projects/nexo-ti/README.md) | Sistema corporativo de inventário, movimentações e relatórios de ativos de TI. | JavaScript, React, Next.js, Supabase |
-| [KAKUGAN / BGB Studio](projects/kakugan/README.md) | Mesa virtual colaborativa com campanhas, fichas, chat, permissões e dados 3D. | JavaScript, Workers, D1, Three.js |
+| [Nexo TI](projects/nexo-ti/README.md) | Inventário, regras de movimentação, histórico e relatórios. | [Demonstração HTML](projects/nexo-ti/demo.html) |
+| [BGB Studio · KAKUGAN e KIBoA](projects/kakugan/README.md) | Aplicação colaborativa, backend serverless, banco relacional e autorização. | [Estudo de caso](projects/kakugan/README.md) |
 
-- **Nexo TI:** [arquitetura e desenvolvimento](projects/nexo-ti/README.md) · [demonstração local](projects/nexo-ti/demo.html)
-- **KAKUGAN:** [arquitetura, decisões técnicas e validação](projects/kakugan/README.md)
+## Experiência e conhecimentos
 
-## Experiência e estudos
+- **Suporte técnico:** atendimento interno, diagnóstico, manutenção de computadores, notebooks e impressoras, inventário.
+- **Desenvolvimento (em estudo):** JavaScript, TypeScript, Node.js, APIs REST, SQL e Git.
+- **Infraestrutura e segurança (em estudo):** Linux, redes, autenticação, autorização e fundamentos de cibersegurança.
 
-- **Suporte técnico:** diagnóstico de falhas, manutenção de equipamentos, atendimento interno e inventário.
-- **Backend (em estudo):** JavaScript, TypeScript, Node.js, APIs REST e SQL.
-- **Segurança (em estudo):** redes, Linux, autenticação e segurança de aplicações.
+## Como desenvolvo e estudo
+
+Defino o problema e os requisitos, acompanho a implementação, reviso os fluxos e documento decisões, testes e limitações. Utilizo ferramentas de IA como apoio e estou aprofundando minha autonomia técnica. Os estudos de caso distinguem as funcionalidades implementadas das etapas ainda pendentes; os laboratórios utilizam dados fictícios.
 
 <p>
   <img src="assets/icons/javascript.svg" alt="JavaScript" width="26" height="26" />
