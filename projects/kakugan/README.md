@@ -4,7 +4,7 @@
 
 Plataforma web colaborativa para KAKUGAN e KIBoA, dois sistemas de RPG de mesa com regras e fichas próprias. Reúne jogadores e narradores na mesma sessão.
 
-[Clique para voltar ao perfil](../../README.md)
+[Voltar ao perfil](../../README.md) · [Acessar a plataforma](https://kakugan-vtt.irui-vtt.workers.dev/)
 
 ## Problema e solução
 
@@ -63,6 +63,14 @@ Minha participação inclui idealização, requisitos, direção do desenvolvime
 A documentação da versão candidata RC1 registra **99 testes automatizados**, **8 verificações preventivas** e build aprovado. Ensaios anteriores simularam um narrador e três jogadores por sistema, incluindo sincronização, reconexão, rolagens 3D e revogação de acesso.
 
 Esses números correspondem à versão documentada, não a uma nova execução nem a uma certificação de segurança. A validação com participantes em Android físico permanece pendente. O código-fonte original é privado, por isso a suíte não é executável neste repositório público.
+
+## O que este projeto demonstra
+
+- Integração de frontend, API serverless e banco relacional.
+- Modelagem de sessões, papéis, autorização e dados compartilhados.
+- Revisão de requisitos e validação de regressões antes de publicação.
+
+A página pública de estudo de caso não disponibiliza credenciais, dados de usuários nem código privado.
 
 ## Próximos passos
 
