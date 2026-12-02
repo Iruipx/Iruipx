@@ -37,3 +37,7 @@ A imagem do anime foi mantida no repositório como registro da abertura anterior
 | `icons/nodedotjs.svg` | [Arquivo oficial Node.js](https://github.com/nodejs/nodejs.org/blob/main/apps/site/public/static/logos/jsIconWhite.svg), blob `cc26750b457b827b79dfd85ebfd1a8f1d69b00c1` | [Política de marcas OpenJS](https://trademark-policy.openjsf.org/); versão oficial branca, usada como link ao site do projeto. |
 
 Os traçados dos ícones são preservados. Uma placa grafite atrás de cada um mantém o contraste nos temas claro e escuro. Eles identificam tecnologias em estudo, sem indicar certificação, domínio profissional, parceria ou endosso. Node.js® é marca registrada da OpenJS Foundation.
+
+### Ícones complementares
+
+Python, Linux, Git, React, Next.js, SQLite, Supabase e Cloudflare: [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0), servidos pelo CDN jsDelivr. Consulte a [licença do catálogo](https://github.com/devicons/devicon/blob/v2.16.0/LICENSE) e as condições das respectivas marcas. Os ícones identificam ferramentas utilizadas ou em estudo, sem indicar certificação ou endosso.
